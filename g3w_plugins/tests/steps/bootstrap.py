@@ -29,6 +29,8 @@ def settings_fixture(context, registration):
     selected = registration in ("initial", "manual-with-marker", "overwrite")
     late = registration == "late"
     apps = ["portal", "g3w_plugins"] if selected else ["portal"]
+    if registration == "userscripts-installed":
+        apps.append("userscripts")
     if late:
         apps = []
     annotation = ": list[str]" if registration == "annotated" else ""
@@ -61,6 +63,13 @@ def disabled_state(context, publication):
     path.write_text(json.dumps(state), encoding="utf-8")
     if candidate:
         context.bootstrap_env["G3W_PLUGINS_CANDIDATE"] = str(path)
+
+
+@given("userscripts is disabled in published state")
+def disabled_userscripts(context):
+    (context.bootstrap_root / "state.json").write_text(json.dumps({
+        "plugins": {"g3w-admin-userscripts": False}, "site": None,
+    }), encoding="utf-8")
 
 
 @given("portal is enabled in an isolated installation")
@@ -105,6 +114,13 @@ def portal_enabled_without_manager(context):
 
 @then("portal and its settings are enabled with the manager")
 def portal_enabled_with_manager(context):
+    assert context.bootstrap_result.returncode == 0, context.bootstrap_result.stderr
+    apps, portal_configured, _ = json.loads(context.bootstrap_result.stdout)
+    assert apps == ["portal", "g3w_plugins"] and portal_configured is True
+
+
+@then("userscripts is disabled in the imported settings")
+def userscripts_disabled(context):
     assert context.bootstrap_result.returncode == 0, context.bootstrap_result.stderr
     apps, portal_configured, _ = json.loads(context.bootstrap_result.stdout)
     assert apps == ["portal", "g3w_plugins"] and portal_configured is True

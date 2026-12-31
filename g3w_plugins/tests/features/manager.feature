@@ -29,6 +29,10 @@ Feature: Managing plugin configuration
     When panoramax is enabled and then disabled
     Then unmanaged applications remain configured
 
+  Scenario: Manage user scripts as an external plugin
+    When userscripts is enabled and then disabled
+    Then the userscripts package and application follow the desired state
+
   Scenario Outline: An external plugin cannot fall back to another installation
     When panoramax is "<condition>" in its managed installation
     Then configuration rejects the incompatible plugin installation

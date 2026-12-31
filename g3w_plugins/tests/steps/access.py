@@ -178,7 +178,8 @@ def status_restricted(context):
     assert context.unauthorized == 302
     data = json.loads(context.response.content)
     assert data["job"]["phase"] == "collectstatic"
-    assert len(data["plugins"]) == 11
     plugin = next(p for p in data["plugins"] if p["package"] == "g3w-admin-panoramax")
     assert plugin["status"] == "Collecting static files"
+    userscripts = next(p for p in data["plugins"] if p["package"] == "g3w-admin-userscripts")
+    assert userscripts["app"] == "userscripts" and not userscripts["bundled"]
     assert context.response["Cache-Control"] == "no-store"

@@ -134,6 +134,28 @@ def unmanaged_remain(context):
     assert context.disabled_apps == ["editing", "portal", "g3w_plugins"]
 
 
+@when("userscripts is enabled and then disabled")
+def enable_disable_userscripts(context):
+    with patch.object(manager.subprocess, "run", side_effect=install) as pip:
+        state = manager.change("g3w-admin-userscripts", True)
+    context.userscripts_command = pip.call_args.args[0]
+    context.userscripts_site = context.manager_root / state["site"]
+    context.enabled_apps = ["editing", "userscripts"]
+    manager.configure(context.enabled_apps)
+    context.disabled_state = manager.change("g3w-admin-userscripts", False)
+    context.disabled_apps = ["editing", "userscripts"]
+    manager.configure(context.disabled_apps)
+
+
+@then("the userscripts package and application follow the desired state")
+def userscripts_managed(context):
+    assert "g3w-admin-userscripts" in context.userscripts_command
+    assert (context.userscripts_site / "userscripts" / "__init__.py").is_file()
+    assert context.enabled_apps == ["editing", "userscripts", "g3w_plugins"]
+    assert context.disabled_state["site"] is None
+    assert context.disabled_apps == ["editing", "g3w_plugins"]
+
+
 @when('panoramax is "{condition}" in its managed installation')
 def managed_plugin_availability(context, condition):
     site = context.manager_root / ("site-" + "d" * 32)

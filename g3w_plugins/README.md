@@ -97,6 +97,9 @@ The installed version shown is from the current worker and changes after reload.
 
 ## Deployment constraints
 
+- Manage `g3w-admin-userscripts` only with a G3W-ADMIN version that no longer
+  enables the bundled `userscripts` app: older versions force-enable it outside
+  the manager's control. The plugin retains the original app label and migrations.
 - Disable `qes` before `editing`. Choose another `FRONTEND` before disabling
   `portal`; published Docker settings use `portal` by default.
 - After upgrading from the old `plugins` app, restart web and consumer and run

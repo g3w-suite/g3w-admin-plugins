@@ -24,6 +24,7 @@ CATALOG = {
     "g3w-admin-processing": "qprocessing",
     "g3w-admin-ps-timeseries": "qps_timeseries",
     "g3w-admin-sentry-monitor": "sentry_monitor",
+    "g3w-admin-userscripts": "userscripts",
 }
 BUNDLED = {name: name for name in ("editing", "filemanager", "qplotly", "qtimeseries")}
 MANAGED = {**CATALOG, **BUNDLED}

@@ -36,6 +36,12 @@ Feature: Automatic integration with G3W settings
     When the G3W settings are imported with the startup hook
     Then portal and its settings are enabled with the manager
 
+  Scenario: A disabled userscripts plugin overrides an existing installation
+    Given G3W settings with "userscripts-installed" manager registration
+    And userscripts is disabled in published state
+    When the G3W settings are imported with the startup hook
+    Then userscripts is disabled in the imported settings
+
   Scenario: An unrelated project with the same settings module name is unchanged
     Given G3W settings with "unrelated" manager registration
     And portal is disabled in "published" state
